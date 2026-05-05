@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eternal Escapes — Honeymoon Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --dark: #1A1410;
+    --dark2: #2C2318;
+    --cream: #F5EFE3;
+    --cream2: #EDE4D2;
+    --text: #3A2E20;
+    --muted: #8A7A68;
+    --white: #FFFDF8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled { background: rgba(26,20,16,0.96); padding: 1rem 4rem; backdrop-filter: blur(12px); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; letter-spacing: 0.15em; color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 400; opacity: 0.8; transition: opacity 0.2s, color 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.55rem 1.5rem; font-family: 'Jost', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1A1410 0%, #2C1F10 40%, #1A1410 100%);
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(201,169,110,0.15) 0%, transparent 60%);
+  }
+  .hero-particles { position: absolute; inset: 0; overflow: hidden; }
+  .particle {
+    position: absolute; border-radius: 50%; background: var(--gold);
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 860px; padding: 0 2rem; }
+  .hero-tag { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1s 0.3s forwards; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; line-height: 1.05; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1s 0.6s forwards; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 0.95rem; font-weight: 300; letter-spacing: 0.05em; color: var(--cream2); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.8; opacity: 0; animation: fadeUp 1s 0.9s forwards; }
+  .hero-btns { display: flex; gap: 1.2rem; justify-content: center; opacity: 0; animation: fadeUp 1s 1.2s forwards; }
+  .btn-primary { background: var(--gold); color: var(--dark); border: none; padding: 1rem 2.5rem; font-family: 'Jost', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(255,255,255,0.3); padding: 1rem 2.5rem; font-family: 'Jost', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: fadeIn 1s 2s forwards; }
+  .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollDown 2s 2s infinite; }
+  @keyframes scrollDown { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-tag { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.15; }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT STRIP */
+  .about { background: var(--dark2); display: flex; align-items: center; gap: 6rem; }
+  .about-left { flex: 1; }
+  .about-text { font-size: 1.05rem; font-weight: 300; line-height: 1.9; color: var(--cream2); margin-top: 1.5rem; max-width: 480px; }
+  .about-stats { display: flex; gap: 3rem; margin-top: 3rem; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+  .about-right { flex: 1; position: relative; }
+  .about-img-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 12px; }
+  .about-img { border-radius: 2px; overflow: hidden; position: relative; }
+  .about-img:first-child { grid-row: span 2; }
+  .about-img div { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.6s; }
+  .about-img:hover div { transform: scale(1.05); }
+  .img1 { background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600'); }
+  .img2 { background-image: url('https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=400'); }
+  .img3 { background-image: url('https://images.unsplash.com/photo-1548574505-5e239809ee19?w=400'); }
+
+  /* DESTINATIONS */
+  .destinations { background: var(--dark); }
+  .dest-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .dest-card {
+    position: relative; height: 480px; overflow: hidden; cursor: pointer;
+    border: 1px solid rgba(201,169,110,0.1);
+    transition: border-color 0.3s;
+  }
+  .dest-card:hover { border-color: rgba(201,169,110,0.4); }
+  .dest-card:first-child { grid-row: span 1; height: 480px; }
+  .dest-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.7s; }
+  .dest-card:hover .dest-bg { transform: scale(1.08); }
+  .dest-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,20,16,0.9) 0%, transparent 50%); }
+  .dest-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; }
+  .dest-region { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .dest-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; margin-bottom: 0.5rem; }
+  .dest-tagline { font-size: 0.8rem; color: var(--cream2); opacity: 0.7; line-height: 1.5; }
+  .dest-price { position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(26,20,16,0.8); border: 1px solid rgba(201,169,110,0.3); padding: 0.5rem 1rem; font-size: 0.75rem; letter-spacing: 0.05em; color: var(--gold); backdrop-filter: blur(8px); }
+  .dest-arrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-top: 1rem; opacity: 0; transform: translateX(-10px); transition: all 0.3s; }
+  .dest-card:hover .dest-arrow { opacity: 1; transform: translateX(0); }
+
+  /* PACKAGES */
+  .packages { background: var(--dark2); }
+  .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .pkg-card { border: 1px solid rgba(201,169,110,0.15); padding: 2.5rem; transition: all 0.3s; position: relative; overflow: hidden; }
+  .pkg-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s; }
+  .pkg-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-4px); }
+  .pkg-card:hover::before { transform: scaleX(1); }
+  .pkg-card.featured { border-color: rgba(201,169,110,0.5); background: rgba(201,169,110,0.04); }
+  .pkg-card.featured::before { transform: scaleX(1); }
+  .pkg-badge { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 0.5rem; }
+  .pkg-price { font-size: 2rem; font-weight: 300; color: var(--gold); margin: 1.2rem 0; }
+  .pkg-price span { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+  .pkg-features { list-style: none; margin: 1.5rem 0 2rem; }
+  .pkg-features li { padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.85rem; color: var(--cream2); display: flex; align-items: center; gap: 0.7rem; }
+  .pkg-features li::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .pkg-btn { width: 100%; background: transparent; border: 1px solid rgba(201,169,110,0.5); color: var(--gold); padding: 0.85rem; font-family: 'Jost', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .pkg-card.featured .pkg-btn { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .pkg-btn:hover { background: var(--gold); color: var(--dark); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--dark); text-align: center; padding: 7rem 4rem; overflow: hidden; }
+  .testi-slider { position: relative; max-width: 780px; margin: 4rem auto 0; }
+  .testi-track { display: flex; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .testi-item { min-width: 100%; padding: 0 1rem; }
+  .testi-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.5vw, 1.7rem); font-weight: 300; font-style: italic; line-height: 1.7; color: var(--cream); margin-bottom: 2rem; }
+  .testi-quote::before { content: '\201C'; color: var(--gold); font-size: 4rem; line-height: 0; vertical-align: -0.5em; margin-right: 0.2em; }
+  .testi-author { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .testi-dots { display: flex; gap: 0.6rem; justify-content: center; margin-top: 2.5rem; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(201,169,110,0.3); cursor: pointer; transition: all 0.3s; border: none; }
+  .dot.active { background: var(--gold); width: 24px; border-radius: 3px; }
+
+  /* GALLERY */
+  .gallery { background: var(--dark2); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 220px); gap: 10px; margin-top: 3.5rem; }
+  .gallery-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.6s; }
+  .gallery-item:hover .gallery-bg { transform: scale(1.07); }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(26,20,16,0); transition: background 0.4s; display: flex; align-items: center; justify-content: center; }
+  .gallery-item:hover .gallery-overlay { background: rgba(26,20,16,0.3); }
+
+  /* CTA */
+  .cta-section { background: linear-gradient(135deg, var(--dark2) 0%, var(--dark) 100%); text-align: center; position: relative; overflow: hidden; padding: 8rem 4rem; }
+  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(201,169,110,0.08); }
+  .cta-section::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(201,169,110,0.1); }
+  .cta-inner { position: relative; z-index: 2; }
+  .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 3rem; }
+
+  /* FORM MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--dark2); border: 1px solid rgba(201,169,110,0.2); max-width: 540px; width: 90%; padding: 3rem; position: relative; animation: modalIn 0.4s; }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; transition: color 0.2s; }
+  .modal-close:hover { color: var(--cream); }
+  .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 0.5rem; }
+  .modal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(201,169,110,0.15);
+    color: var(--cream); padding: 0.75rem 1rem; font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.3s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--dark2); }
+  .form-submit { width: 100%; background: var(--gold); border: none; color: var(--dark); padding: 1rem; font-family: 'Jost', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 0.5rem; }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer { background: rgba(0,0,0,0.5); padding: 3rem 4rem; border-top: 1px solid rgba(201,169,110,0.1); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--gold); }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; color: var(--muted); }
+
+  /* DIVIDER */
+  .gold-divider { width: 60px; height: 1px; background: var(--gold); margin: 1.2rem 0; }
+  .center .gold-divider { margin: 1.2rem auto; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s, transform 0.8s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .about { flex-direction: column; gap: 3rem; }
+    .dest-grid { grid-template-columns: 1fr 1fr; }
+    .pkg-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; height: 280px; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Eternal Escapes</div>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Plan Your Trip</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <p class="hero-tag">✦ Curated Honeymoon Journeys ✦</p>
+    <h1 class="hero-title">Where <em>Love</em> Meets<br>the World</h1>
+    <p class="hero-sub">Bespoke honeymoon experiences crafted for two. From secluded island retreats to romantic mountain hideaways — your perfect beginning awaits.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openModal()">Begin Your Journey</button>
+      <button class="btn-outline" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">Explore Destinations</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-left">
+    <p class="section-tag">✦ Our Promise</p>
+    <h2 class="section-title">Every detail,<br><em>perfectly placed</em></h2>
+    <div class="gold-divider"></div>
+    <p class="about-text">We believe your honeymoon should be as unique as your love story. Our team of romance travel specialists craft unforgettable itineraries — from private candlelit dinners on the beach to sunrise hot-air balloon rides above ancient temples.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">2400+</div>
+        <div class="stat-label">Couples Served</div>
+      </div>
+      <div>
+        <div class="stat-num">68</div>
+        <div class="stat-label">Destinations</div>
+      </div>
+      <div>
+        <div class="stat-num">14</div>
+        <div class="stat-label">Years of Love</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-img-grid">
+      <div class="about-img"><div class="img1"></div></div>
+      <div class="about-img"><div class="img2"></div></div>
+      <div class="about-img"><div class="img3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="dest-header reveal">
+    <div>
+      <p class="section-tag">✦ Handpicked Escapes</p>
+      <h2 class="section-title">Dream <em>Destinations</em></h2>
+    </div>
+    <button class="btn-outline" onclick="openModal()">View All →</button>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card reveal" style="transition-delay:0.1s">
+      <div class="dest-bg" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800')"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-price">From $3,200</div>
+      <div class="dest-content">
+        <p class="dest-region">Indian Ocean</p>
+        <h3 class="dest-name">Bali, Indonesia</h3>
+        <p class="dest-tagline">Rice terraces, sacred temples & private villa pools draped in flowers</p>
+        <div class="dest-arrow">Explore ›</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" style="transition-delay:0.2s">
+      <div class="dest-bg" style="background-image:url('https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?w=600')"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-price">From $4,800</div>
+      <div class="dest-content">
+        <p class="dest-region">Pacific Ocean</p>
+        <h3 class="dest-name">Maldives</h3>
+        <p class="dest-tagline">Overwater bungalows above crystal turquoise lagoons</p>
+        <div class="dest-arrow">Explore ›</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" style="transition-delay:0.3s">
+      <div class="dest-bg" style="background-image:url('https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=600')"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-price">From $2,900</div>
+      <div class="dest-content">
+        <p class="dest-region">Mediterranean</p>
+        <h3 class="dest-name">Santorini, Greece</h3>
+        <p class="dest-tagline">White cubic villas perched above a volcanic caldera at golden hour</p>
+        <div class="dest-arrow">Explore ›</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" style="transition-delay:0.4s">
+      <div class="dest-bg" style="background-image:url('https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600')"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-price">From $3,600</div>
+      <div class="dest-content">
+        <p class="dest-region">Southern Europe</p>
+        <h3 class="dest-name">Venice, Italy</h3>
+        <p class="dest-tagline">Gondola rides through moonlit canals & world-class cuisine</p>
+        <div class="dest-arrow">Explore ›</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" style="transition-delay:0.5s">
+      <div class="dest-bg" style="background-image:url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600')"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-price">From $2,500</div>
+      <div class="dest-content">
+        <p class="dest-region">South Asia</p>
+        <h3 class="dest-name">Kerala, India</h3>
+        <p class="dest-tagline">Houseboat cruises through backwaters lined with palms</p>
+        <div class="dest-arrow">Explore ›</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="reveal center" style="text-align:center">
+    <p class="section-tag">✦ Tailored Experiences</p>
+    <h2 class="section-title">Choose Your <em>Journey</em></h2>
+    <div class="gold-divider" style="margin:1.2rem auto"></div>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card reveal" style="transition-delay:0.1s">
+      <p class="pkg-badge">✦ Silver Escape</p>
+      <h3 class="pkg-name">Romantic Getaway</h3>
+      <div class="pkg-price">$2,499 <span>/ couple</span></div>
+      <ul class="pkg-features">
+        <li>7 nights at 4-star resort</li>
+        <li>Candlelit welcome dinner</li>
+        <li>2 spa treatments included</li>
+        <li>Airport transfers</li>
+        <li>Daily breakfast</li>
+        <li>Curated city tour</li>
+      </ul>
+      <button class="pkg-btn" onclick="openModal()">Book This Package</button>
+    </div>
+    <div class="pkg-card featured reveal" style="transition-delay:0.2s">
+      <p class="pkg-badge">✦ Most Popular — Gold Luxe</p>
+      <h3 class="pkg-name">Paradise Retreat</h3>
+      <div class="pkg-price">$4,299 <span>/ couple</span></div>
+      <ul class="pkg-features">
+        <li>10 nights at 5-star luxury villa</li>
+        <li>Private beach dinner</li>
+        <li>Unlimited spa access</li>
+        <li>Sunset cruise included</li>
+        <li>All meals & premium drinks</li>
+        <li>Snorkeling & water sports</li>
+        <li>Personal honeymoon butler</li>
+      </ul>
+      <button class="pkg-btn" onclick="openModal()">Book This Package</button>
+    </div>
+    <div class="pkg-card reveal" style="transition-delay:0.3s">
+      <p class="pkg-badge">✦ Platinum Reserve</p>
+      <h3 class="pkg-name">Ultimate Indulgence</h3>
+      <div class="pkg-price">$7,999 <span>/ couple</span></div>
+      <ul class="pkg-features">
+        <li>14 nights at ultra-luxury resort</li>
+        <li>Overwater bungalow suite</li>
+        <li>Private island excursion</li>
+        <li>Helicopter arrival</li>
+        <li>Michelin dining experience</li>
+        <li>Full concierge service 24/7</li>
+        <li>Custom anniversary portrait</li>
+        <li>Flower petal turndown nightly</li>
+      </ul>
+      <button class="pkg-btn" onclick="openModal()">Book This Package</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-tag reveal">✦ Love Stories</p>
+  <h2 class="section-title reveal">Couples Who <em>Trusted</em> Us</h2>
+  <div class="testi-slider reveal">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-item">
+        <p class="testi-quote">Our Bali honeymoon was nothing short of magical. Every detail was handled with such care — we didn't have to think about a single thing except being in love.</p>
+        <p class="testi-author">— Priya & Arjun, Bali 2024</p>
+      </div>
+      <div class="testi-item">
+        <p class="testi-quote">The Maldives package exceeded every expectation. Our butler knew our names before we landed. It felt like the whole island existed just for us.</p>
+        <p class="testi-author">— Sophie & James, Maldives 2024</p>
+      </div>
+      <div class="testi-item">
+        <p class="testi-quote">Santorini at sunset, champagne in hand, with the most romantic view in the world. Eternal Escapes turned our dream into reality. Worth every penny.</p>
+        <p class="testi-author">— Aisha & Rohan, Santorini 2023</p>
+      </div>
+    </div>
+    <div class="testi-dots" id="testiDots">
+      <button class="dot active" onclick="goTo(0)"></button>
+      <button class="dot" onclick="goTo(1)"></button>
+      <button class="dot" onclick="goTo(2)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="reveal">
+    <p class="section-tag">✦ From Our Journeys</p>
+    <h2 class="section-title">Captured <em>Moments</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1499678329028-101435549a4e?w=800')"></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.1s">
+      <div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=500')"></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.2s">
+      <div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=500')"></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.3s">
+      <div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600')"></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.4s">
+      <div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1535913989690-f90e1c2d4cfa?w=500')"></div>
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <p class="section-tag" style="font-size:0.7rem">✦ Start Your Story</p>
+    <h2 class="cta-title">Your perfect beginning<br><em>starts here</em></h2>
+    <p class="cta-sub">Let our specialists design the honeymoon of your dreams — no detail too small</p>
+    <button class="btn-primary" onclick="openModal()" style="font-size:0.85rem;padding:1.1rem 3rem">Begin Planning Today</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Eternal Escapes</div>
+    <ul class="footer-links">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Eternal Escapes. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <h3>Plan Your Honeymoon</h3>
+    <p>Fill in your details and our specialist will craft your perfect escape.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Priya Sharma">
+      </div>
+      <div class="form-group">
+        <label>Partner's Name</label>
+        <input type="text" placeholder="e.g. Arjun Patel">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preferred Destination</label>
+        <select>
+          <option>Bali, Indonesia</option>
+          <option>Maldives</option>
+          <option>Santorini, Greece</option>
+          <option>Venice, Italy</option>
+          <option>Kerala, India</option>
+          <option>Surprise me!</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Travel Month</label>
+        <select>
+          <option>January</option><option>February</option><option>March</option>
+          <option>April</option><option>May</option><option>June</option>
+          <option>July</option><option>August</option><option>September</option>
+          <option>October</option><option>November</option><option>December</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Budget Range (USD)</label>
+      <select>
+        <option>$2,000 – $3,500</option>
+        <option>$3,500 – $6,000</option>
+        <option>$6,000 – $10,000</option>
+        <option>$10,000+</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Send My Dream Itinerary ✦</button>
+  </div>
+</div>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s`;
+    container.appendChild(p);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Testimonial slider
+  let current = 0;
+  function goTo(n) {
+    current = n;
+    document.getElementById('testiTrack').style.transform = `translateX(-${n * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === n));
+  }
+  setInterval(() => goTo((current + 1) % 3), 5000);
+
+  // Modal
+  function openModal() { document.getElementById('modalOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModalDirect() { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+  function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalDirect(); }
+  function submitForm() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ We\'ll be in touch soon!';
+    btn.style.background = '#5a7a3a';
+    setTimeout(closeModalDirect, 2000);
+  }
+</script>
+</body>
+</html>
